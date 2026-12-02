@@ -27,7 +27,7 @@ plot_rmse <- function() {
     axis(1, at = 1:4, labels = FALSE)
     text(1:4, par("usr")[3] - diff(par("usr")[3:4]) * 0.08,
          policy_labels, srt = 25, adj = 1, xpd = TRUE, cex = 0.72)
-    title(ylab = "RMSE", line = 2.1)
+    title(ylab = "RMSE of h", line = 2.1)
   }
   par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
   plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
