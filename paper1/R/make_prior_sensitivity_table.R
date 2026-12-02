@@ -58,8 +58,8 @@ for (scenario in scenario_names) {
 }
 write.csv(reductions, "paper1/output/prior_sensitivity_reductions.csv", row.names = FALSE)
 
-lines <- c("\\begin{tabular}{llrrrrr}", "\\toprule",
-  "Scenario & Prior SD & Fixed & Static & Reliability-1 & Reliability-full & Reduction (\\%) \\\\",
+lines <- c("\\begin{tabular}{llrrrrrr}", "\\toprule",
+  "Scenario & Prior SD & Fixed & Static & Reliability-1 & Reliability-full & Reduction (\\%) & 95\\% CI (\\%) \\\\",
   "\\midrule")
 for (scenario in scenario_names) {
   for (strength in strengths) {
@@ -71,9 +71,10 @@ for (scenario in scenario_names) {
     }, character(1))
     reduction <- reductions[reductions$scenario == scenario &
                               reductions$prior_strength == strength, ]
-    lines <- c(lines, sprintf("%s & %s & %s & %.1f \\\\",
-      if (strength == "Weak") scenario else "", strength, paste(values, collapse = " & "),
-      reduction$reduction))
+    display_strength <- if (strength == "Weak") "Concentrated" else strength
+    lines <- c(lines, sprintf("%s & %s & %s & %.2f & [%.2f, %.2f] \\\\",
+      if (strength == "Weak") scenario else "", display_strength,
+      paste(values, collapse = " & "), reduction$reduction, reduction$lower, reduction$upper))
   }
   if (scenario != scenario_names[length(scenario_names)]) lines <- c(lines, "\\midrule")
 }

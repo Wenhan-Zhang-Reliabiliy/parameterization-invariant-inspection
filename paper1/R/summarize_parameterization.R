@@ -134,7 +134,7 @@ accuracy_reductions <- do.call(rbind, lapply(scenario_names, function(scenario) 
 write.csv(accuracy_reductions, "paper1/output/parameterization_accuracy_reductions.csv",
           row.names = FALSE)
 lines <- c("\\begin{tabular}{lllrr}", "\\toprule",
-  "Scenario & Policy & Comparison & Reduction (\\%) & 95\\% paired CI \\\\", "\\midrule")
+  "Scenario & Policy & Comparison & Reduction (\\%) & 95\\% paired CI (\\%) \\\\", "\\midrule")
 for (i in seq_len(nrow(accuracy_reductions))) {
   x <- accuracy_reductions[i, ]
   lines <- c(lines, sprintf("%s & %s & %s & %s & [%s, %s] \\\\",

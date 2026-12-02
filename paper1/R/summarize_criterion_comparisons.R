@@ -71,7 +71,7 @@ reductions <- rbind(paired_reduction("Batch-full", "Trace-full"),
 write.csv(reductions, "paper1/output/criterion_reductions.csv", row.names = FALSE)
 
 lines <- c("\\begin{tabular}{lrrrrrr}", "\\toprule",
-  "Scenario & Trace-1 & Reliability-1 & Trace-full & Reliability-full & Reduction (\\%) & 95\\% CI \\\\",
+  "Scenario & Trace-1 & Reliability-1 & Trace-full & Reliability-full & Reduction (\\%) & 95\\% CI (\\%) \\\\",
   "\\midrule")
 for (scenario in scenario_order) {
   values <- vapply(policy_order, function(policy) {

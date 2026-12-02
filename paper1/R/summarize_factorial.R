@@ -79,7 +79,7 @@ comparisons <- data.frame(
 lines <- c("\\begin{tabular}{lrrrr}", "\\toprule",
   " & \\multicolumn{2}{c}{Two-stress baseline} & \\multicolumn{2}{c}{Acceleration offset} \\\\",
   "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
-  "Comparison & Reduction (\\%) & 95\\% CI & Reduction (\\%) & 95\\% CI \\\\",
+  "Comparison & Reduction (\\%) & 95\\% CI (\\%) & Reduction (\\%) & 95\\% CI (\\%) \\\\",
   "\\midrule")
 for (i in seq_len(nrow(comparisons))) {
   values <- lapply(scenario_order, function(scenario) {

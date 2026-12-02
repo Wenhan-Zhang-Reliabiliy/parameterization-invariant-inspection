@@ -23,7 +23,7 @@ write_model_table(lines, "paper1/manuscript/revision_performance_table.tex")
 lines <- c("\\begin{tabular}{lrrrr}", "\\toprule",
   "Scenario & \\multicolumn{2}{c}{Reliability-full vs Reliability-1} & \\multicolumn{2}{c}{Outcome-2 vs Reliability-full} \\\\",
   "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
-  " & Reduction (\\%) & 95\\% CI & Reduction (\\%) & 95\\% CI \\\\", "\\midrule")
+  " & Reduction (\\%) & 95\\% CI (\\%) & Reduction (\\%) & 95\\% CI (\\%) \\\\", "\\midrule")
 for (scenario in scenario_order) {
   first <- reductions[reductions$scenario == scenario & reductions$policy == "Batch-full" &
                         reductions$baseline == "Myopic", ]
